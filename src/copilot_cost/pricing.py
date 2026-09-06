@@ -33,8 +33,8 @@ def calculate_call_cost(
     if cached_prompt_tokens > prompt_tokens:
         raise ValueError("cached_prompt_tokens cannot exceed prompt_tokens")
     rate = MODEL_RATES[model]
-    # Bug in v0.1.0: bills full prompt_tokens AND cached_prompt_tokens separately
-    prompt_usd = (prompt_tokens / 1_000_000.0) * rate.prompt_per_1m
+    uncached_prompt = prompt_tokens - cached_prompt_tokens
+    prompt_usd = (uncached_prompt / 1_000_000.0) * rate.prompt_per_1m
     cached_usd = (cached_prompt_tokens / 1_000_000.0) * rate.cached_prompt_per_1m
     completion_usd = (completion_tokens / 1_000_000.0) * rate.completion_per_1m
     return round(prompt_usd + cached_usd + completion_usd, 6)
