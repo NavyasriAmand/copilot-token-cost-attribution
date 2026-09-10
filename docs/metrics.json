@@ -1,0 +1,55 @@
+{
+  "tests_total": 8,
+  "coverage_line_pct": 100.0,
+  "total_calls": 258,
+  "total_cost_usd": 156.2427,
+  "attributed_cost_usd": 136.9827,
+  "shadow_spend_usd": 19.26,
+  "shadow_call_count": 18,
+  "shadow_share_pct": 12.33,
+  "max_cross_subsidy_pct": 6144.66,
+  "budget_breaches_at_1x": 1,
+  "overprovisioned_calls": 90,
+  "cache_only_cost_usd": 142.419,
+  "cache_savings_pct": 8.85,
+  "mini_only_cost_usd": 122.5249,
+  "mini_savings_pct": 21.58,
+  "combined_cost_usd": 112.1275,
+  "combined_savings_pct": 28.24,
+  "workstream_costs": {
+    "ws-agentic-rag": 84.6,
+    "ws-code-review": 15.9643,
+    "ws-support-triage": 23.095,
+    "ws-exec-briefings": 12.775,
+    "ws-hr-drafting": 0.5484
+  },
+  "flat_seat_costs": {
+    "ws-agentic-rag": 24.6569,
+    "ws-code-review": 27.3965,
+    "ws-support-triage": 30.1362,
+    "ws-exec-briefings": 20.5474,
+    "ws-hr-drafting": 34.2457
+  },
+  "budget_frontier": [
+    {
+      "cap_multiplier": 0.75,
+      "budget_breaches": 2,
+      "overage_usd": 40.195
+    },
+    {
+      "cap_multiplier": 1.0,
+      "budget_breaches": 1,
+      "overage_usd": 19.6
+    },
+    {
+      "cap_multiplier": 1.25,
+      "budget_breaches": 1,
+      "overage_usd": 3.35
+    },
+    {
+      "cap_multiplier": 1.5,
+      "budget_breaches": 0,
+      "overage_usd": 0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "workstream_id": "ws-agentic-rag",
+    "seats": 18,
+    "budget_cap_usd": 65.0
+  },
+  {
+    "workstream_id": "ws-code-review",
+    "seats": 20,
+    "budget_cap_usd": 40.0
+  },
+  {
+    "workstream_id": "ws-support-triage",
+    "seats": 22,
+    "budget_cap_usd": 25.0
+  },
+  {
+    "workstream_id": "ws-exec-briefings",
+    "seats": 15,
+    "budget_cap_usd": 18.0
+  },
+  {
+    "workstream_id": "ws-hr-drafting",
+    "seats": 25,
+    "budget_cap_usd": 15.0
+  }
+]
