@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#32361C"/>
+      <stop offset="55%" stop-color="#8B8C4F"/>
+      <stop offset="100%" stop-color="#CE5B78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#g)"/>
+  <text x="56" y="88" fill="#F7F4EC" font-family="Georgia, serif" font-size="38" font-weight="bold">copilot-token-cost-attribution</text>
+  <text x="56" y="132" fill="#F7F4EC" font-family="sans-serif" font-size="18" opacity="0.92">Token-Weighted Azure OpenAI and Copilot FinOps Chargeback and Budget Gate</text>
+  <text x="56" y="176" fill="#F7F4EC" font-family="monospace" font-size="14" opacity="0.82">Python 3.12 | SQLite Views | Deterministic Experiments | Zero External Dependencies</text>
+</svg>

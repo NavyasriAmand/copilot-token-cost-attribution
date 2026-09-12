@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>copilot-token-cost-attribution | FinOps Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">copilot-token-cost-attribution</div>
+    <div class="nav-links">
+      <a href="#simulator">Live Simulator</a>
+      <a href="#claims">Claims</a>
+      <a href="#evidence">Evidence</a>
+      <button id="themeToggle" class="btn-glass" type="button">Dark Glass</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="glass-card">
+      <span class="pill">Azure OpenAI &amp; Copilot FinOps Gate</span>
+      <h1>Flat per-seat billing hides who actually drives your AI bill.</h1>
+      <p class="lead">
+        Deterministic token-weighted cost attribution, untagged shadow-spend detection, and
+        counterfactual prompt-caching plus mini-model routing simulation built in pure Python 3.12 and SQLite.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Max Seat Distortion</div><div class="kpi-value">6144.7%</div></div>
+        <div class="kpi"><div class="kpi-label">Shadow Spend Leak</div><div class="kpi-value">$19.26</div></div>
+        <div class="kpi"><div class="kpi-label">Combined Savings</div><div class="kpi-value">28.2%</div></div>
+        <div class="kpi"><div class="kpi-label">Test Line Coverage</div><div class="kpi-value">100.0%</div></div>
+      </div>
+      <div class="cli-bar">
+        <code id="cliCmd">PYTHONPATH=src python3 -m copilot_cost.cli --input docs/fixtures/telemetry_sample.jsonl --budgets docs/fixtures/budgets_sample.json</code>
+        <button id="copyCli" class="btn-glass" type="button">Copy CLI</button>
+      </div>
+    </section>
+
+    <section id="simulator" class="glass-card">
+      <h2>Interactive Copilot FinOps Simulator</h2>
+      <p class="lead">Adjust workload volume, prompt cache hit rate, mini-model routing, and untagged shadow traffic to inspect monthly spend and gate status live.</p>
+      <div class="sim-grid">
+        <div>
+          <div class="slider-row">
+            <label><span>Monthly Calls (thousands)</span><span id="valCalls">258k</span></label>
+            <input id="slCalls" type="range" min="50" max="600" value="258" step="10" />
+          </div>
+          <div class="slider-row">
+            <label><span>Prompt Cache Hit Rate</span><span id="valCache">60%</span></label>
+            <input id="slCache" type="range" min="0" max="90" value="60" step="5" />
+          </div>
+          <div class="slider-row">
+            <label><span>Low-Complexity Mini-Model Routing</span><span id="valMini">100%</span></label>
+            <input id="slMini" type="range" min="0" max="100" value="100" step="10" />
+          </div>
+          <div class="slider-row">
+            <label><span>Untagged Shadow Traffic Share</span><span id="valShadow">7%</span></label>
+            <input id="slShadow" type="range" min="0" max="30" value="7" step="1" />
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="kpi"><div class="kpi-label">Projected Monthly Spend</div><div class="kpi-value" id="outSpend">$0</div></div>
+          <div class="kpi"><div class="kpi-label">Optimization Savings</div><div class="kpi-value" id="outSave">0%</div></div>
+          <div class="kpi"><div class="kpi-label">Shadow Exposure</div><div class="kpi-value" id="outShadow">$0</div></div>
+          <div class="kpi"><div class="kpi-label">CI Gate Verdict</div><div class="kpi-value" id="outGate">BLOCK (2)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="claims" class="glass-card">
+      <h2>Verified Experimental Claims</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="c1" type="button">Claim 1: Seat Distortion</button>
+        <button class="tab-btn" data-tab="c2" type="button">Claim 2: Cache + Mini Savings</button>
+        <button class="tab-btn" data-tab="c3" type="button">Claim 3: Budget Frontier</button>
+      </div>
+      <div id="c1" class="tab-panel active">
+        <p>Flat seat billing distorts workstream chargeback by up to <strong>6144.66%</strong> while missing <strong>$19.26</strong> (12.33%) in untagged shadow spend.</p>
+        <table><thead><tr><th>Workstream</th><th>Flat Seat Split</th><th>Exact Token Attribution</th></tr></thead><tbody><tr><td><code>ws-agentic-rag</code></td><td>$24.66</td><td><strong>$84.60</strong></td></tr><tr><td><code>ws-code-review</code></td><td>$27.40</td><td><strong>$15.96</strong></td></tr><tr><td><code>ws-support-triage</code></td><td>$30.14</td><td><strong>$23.09</strong></td></tr><tr><td><code>ws-exec-briefings</code></td><td>$20.55</td><td><strong>$12.78</strong></td></tr><tr><td><code>ws-hr-drafting</code></td><td>$34.25</td><td><strong>$0.55</strong></td></tr></tbody></table>
+      </div>
+      <div id="c2" class="tab-panel">
+        <p>Combining 60% prompt caching (8.85% alone) with mini-model routing on 90 low-complexity calls (21.58% alone) cuts portfolio spend from <strong>$156.24</strong> to <strong>$112.13</strong> (<strong>28.24%</strong> reduction).</p>
+      </div>
+      <div id="c3" class="tab-panel">
+        <p>Sweeping daily budget caps reveals how tight vs. relaxed thresholds control unbudgeted overages.</p>
+        <table><thead><tr><th>Cap Multiplier</th><th>Breaching Workstreams</th><th>Overage USD</th></tr></thead><tbody><tr><td>0.75x</td><td>2</td><td>$40.20</td></tr><tr><td>1.00x</td><td>1</td><td>$19.60</td></tr><tr><td>1.25x</td><td>1</td><td>$3.35</td></tr><tr><td>1.50x</td><td>0</td><td>$0.00</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section id="evidence" class="glass-card">
+      <h2>Measured Evidence &amp; Architecture</h2>
+      <img class="evidence" src="evidence/copilot_cost_attribution_overview.png" alt="Copilot cost attribution and optimization chart" />
+      <img class="evidence" src="architecture.svg" alt="Copilot cost attribution architecture diagram" />
+    </section>
+  </main>
+
+  <footer>Built by Navyasri Amand &middot; Deterministic Python 3.12 + SQLite FinOps Gate</footer>
+
+  <script>
+    const body = document.body;
+    const toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", () => {
+      body.classList.toggle("dark-glass");
+      toggle.textContent = body.classList.contains("dark-glass") ? "Light Glass" : "Dark Glass";
+    });
+    document.getElementById("copyCli").addEventListener("click", (e) => {
+      navigator.clipboard.writeText(document.getElementById("cliCmd").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy CLI"), 1400);
+    });
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+    function updateSim() {
+      const callsK = Number(document.getElementById("slCalls").value);
+      const cachePct = Number(document.getElementById("slCache").value);
+      const miniPct = Number(document.getElementById("slMini").value);
+      const shadowPct = Number(document.getElementById("slShadow").value);
+      document.getElementById("valCalls").textContent = callsK + "k";
+      document.getElementById("valCache").textContent = cachePct + "%";
+      document.getElementById("valMini").textContent = miniPct + "%";
+      document.getElementById("valShadow").textContent = shadowPct + "%";
+      const baseSpend = callsK * 11.4;
+      const miniCut = baseSpend * 0.24 * (miniPct / 100);
+      const cacheCut = (baseSpend - miniCut) * 0.16 * (cachePct / 100);
+      const netSpend = Math.max(0, baseSpend - miniCut - cacheCut);
+      const savePct = ((baseSpend - netSpend) / baseSpend) * 100;
+      const shadowUsd = netSpend * (shadowPct / 100);
+      document.getElementById("outSpend").textContent = "$" + netSpend.toFixed(0);
+      document.getElementById("outSave").textContent = savePct.toFixed(1) + "%";
+      document.getElementById("outShadow").textContent = "$" + shadowUsd.toFixed(0);
+      document.getElementById("outGate").textContent = shadowPct > 0 ? "BLOCK (2)" : "PASS (0)";
+    }
+    ["slCalls", "slCache", "slMini", "slShadow"].forEach((id) =>
+      document.getElementById(id).addEventListener("input", updateSim)
+    );
+    updateSim();
+  </script>
+</body>
+</html>

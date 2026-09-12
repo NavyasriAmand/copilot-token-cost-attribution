@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" width="980" height="250">
+  <rect width="980" height="250" rx="16" fill="#F7F4EC" stroke="#8B8C4F" stroke-width="2"/>
+  <rect x="28" y="68" width="185" height="110" rx="12" fill="#32361C"/>
+  <text x="120" y="114" text-anchor="middle" fill="#F7F4EC" font-family="sans-serif" font-size="15" font-weight="bold">Telemetry JSONL</text>
+  <text x="120" y="138" text-anchor="middle" fill="#F7F4EC" font-family="sans-serif" font-size="12">Prompt, Cached, Output</text>
+  <rect x="262" y="68" width="205" height="110" rx="12" fill="#8B8C4F"/>
+  <text x="364" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="bold">Pricing + Attribution</text>
+  <text x="364" y="138" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12">Shadow + Subsidy Audit</text>
+  <rect x="516" y="68" width="200" height="110" rx="12" fill="#CE5B78"/>
+  <text x="616" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="bold">SQLite FinOps Ledger</text>
+  <text x="616" y="138" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12">3 Views + Audit Trail</text>
+  <rect x="766" y="68" width="185" height="110" rx="12" fill="#32361C"/>
+  <text x="858" y="114" text-anchor="middle" fill="#F7F4EC" font-family="sans-serif" font-size="15" font-weight="bold">CI Governance Gate</text>
+  <text x="858" y="138" text-anchor="middle" fill="#F7F4EC" font-family="sans-serif" font-size="12">Exit 2 on Shadow/Cap</text>
+  <line x1="213" y1="123" x2="262" y2="123" stroke="#32361C" stroke-width="3"/>
+  <line x1="467" y1="123" x2="516" y2="123" stroke="#32361C" stroke-width="3"/>
+  <line x1="716" y1="123" x2="766" y2="123" stroke="#32361C" stroke-width="3"/>
+</svg>
